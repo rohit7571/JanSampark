@@ -64,7 +64,7 @@ flowchart TD
 
 ## 2. Frontend Architecture
 
-- **Framework & Libraries:** React.js (`JavaScript / TypeScript` — *choice `PENDING OWNER APPROVAL`*), Tailwind CSS, React Router, Recharts, Leaflet (with OpenStreetMap), Axios.
+- **Framework & Libraries:** React.js (**JavaScript** + **Vite** — approved `OD-02`/`OD-03`; TypeScript excluded), Tailwind CSS, React Router, Recharts, Leaflet (with OpenStreetMap), Axios.
 - **Structure & Responsibilities:**
   - Role-aware navigation and dashboards tailored to user permissions (noting backend APIs independently enforce authorization).
   - Responsive layouts for desktop, laptop, tablet, and mobile browsers.

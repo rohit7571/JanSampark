@@ -1,0 +1,15 @@
+# Approved Python Dependencies (SRS Sections 6.2, 6.3, 6.4, 6.5, 9)
+# Exact version pins are left unpinned until environment lock / owner approval.
+
+Django
+djangorestframework
+django-cors-headers
+psycopg[binary]
+dj-database-url
+python-dotenv
+PyJWT
+celery
+redis
+boto3
+gunicorn
+sentry-sdk

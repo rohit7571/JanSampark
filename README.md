@@ -68,7 +68,7 @@ Derived from [docs/SRS.md](./docs/SRS.md) (Section 1.3):
 
 | Layer | Approved Technologies |
 |---|---|
-| **Frontend** | React.js, JavaScript / TypeScript *(selection pending owner approval)*, Tailwind CSS, React Router, Recharts, Leaflet (OpenStreetMap), Axios |
+| **Frontend** | React.js, JavaScript (`OD-02`), Vite (`OD-03`), Tailwind CSS, React Router, Recharts, Leaflet (OpenStreetMap), Axios |
 | **Backend** | Python, Django, Django REST Framework, Gunicorn |
 | **Database & Auth** | Supabase PostgreSQL, Supabase Auth, PostgreSQL Row Level Security (RLS), Supabase Realtime (where required) |
 | **Background Processing** | Celery, Redis, Celery Beat |
@@ -107,7 +107,7 @@ JanSampark/
 ## Source-of-Truth Rules
 
 1. **Primary Authority:** [JanSampark (SRS).docx](./JanSampark%20%28SRS%29.docx) (Version 1.0) and explicit Project Owner approvals are the sole authoritative source of truth.
-2. **No Assumed Decisions:** Items not finalized in the SRS (such as external communication providers, finalized database column schemas, API request/response contracts, or JS vs. TS selection) are documented in [docs/Decisions.md](./docs/Decisions.md) as `PENDING OWNER APPROVAL`.
+2. **No Assumed Decisions:** Items not finalized in the SRS (such as external communication providers, finalized database column schemas, or API request/response contracts) are documented in [docs/Decisions.md](./docs/Decisions.md) as `PENDING OWNER APPROVAL`.
 3. **SRS Proposals vs. Finalized Contracts:** Proposed database tables (SRS Section 7.1), proposed API route groups (SRS Section 9), and proposed Celery queues (SRS Section 8.2) are preserved accurately as proposals until finalized and approved.
 4. **Technology Stack Lock:** Do not alter, replace, or add core technologies outside the approved stack without explicit Project Owner approval.
 
@@ -121,3 +121,31 @@ JanSampark/
 - **Credential Hygiene:** Never expose Supabase service-role keys, Backblaze B2 keys, or provider secrets in frontend code or commit credentials to GitHub.
 - **Privacy & Compliance:** Do not implement inferred political preference, caste, religion, or sensitive voter profiling. Respect consent records, opt-out suppression lists, Indian telecom/DLT rules, and data protection requirements.
 - **Verification Required:** Never claim a feature, test, or phase is complete without actual execution and verification.
+
+---
+
+## Repository Structure & Phase 1 Setup
+
+```text
+JanSampark/
+├── .env.example                 # Root environment template (placeholders only)
+├── .gitignore                   # Excludes .env, .venv, node_modules, build artifacts
+├── README.md
+├── JanSampark (SRS).docx        # Primary approved SRS source document (Version 1.0)
+├── Docs/                        # Project documentation suite
+├── backend/                     # Django + DRF + Celery foundation (see backend/README.md)
+├── frontend/                    # React.js foundation (see frontend/README.md)
+├── database/                    # DB connectivity check & Phase 3 migration prep
+└── deployment/                  # Deployment preparation docs/configs
+```
+
+- **Backend Setup & Checks:** See [backend/README.md](./backend/README.md).
+- **Frontend Setup & Pending Approvals:** See [frontend/README.md](./frontend/README.md).
+- **Supabase Connection Verification:** Copy `.env.example` to `.env` with valid Supabase PostgreSQL credentials (never commit `.env`), then run:
+  ```bash
+  python database/scripts/check_supabase_connection.py
+  ```
+- **Phase 1 Configuration Tests:**
+  ```bash
+  python -m unittest discover -s backend/tests
+  ```

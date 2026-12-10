@@ -157,7 +157,15 @@ Derived from SRS Section 7.2 and Master Development Standards:
 
 ---
 
-## 6. Pending Database Decisions (`PENDING OWNER APPROVAL`)
+## 6. Phase 1 Connection Configuration & Verification Process
+
+- **Backend Config Helper:** [backend/apps/core/database.py](../backend/apps/core/database.py) reads `DATABASE_URL` or `POSTGRES_*` (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_SSLMODE=require`) from `.env` or environment variables into Django's `DATABASES['default']` setting (`django.db.backends.postgresql`).
+- **Verification Script:** [database/scripts/check_supabase_connection.py](../database/scripts/check_supabase_connection.py) performs a read-only `SELECT 1, version();` check over SSL without creating tables or printing credentials.
+- **Current Live Status:** **PENDING** — No `.env` file or live Supabase credentials exist in the workspace/environment, and Python PostgreSQL drivers (`psycopg`/`psycopg2`) are not yet installed.
+
+---
+
+## 7. Pending Database Decisions (`PENDING OWNER APPROVAL`)
 
 All unresolved schema details are recorded in [Decisions.md](./Decisions.md), including:
 

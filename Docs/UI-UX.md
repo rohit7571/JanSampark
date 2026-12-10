@@ -24,8 +24,9 @@
 
 | Technology | Purpose |
 |---|---|
-| **React.js** | Frontend application framework |
-| **JavaScript / TypeScript** | Application development *(exact language choice `PENDING OWNER APPROVAL`)* |
+| **React.js** | Frontend application framework *(approved `OD-02`)* |
+| **JavaScript** | Application development *(approved `OD-02`, 10 December 2026; TypeScript excluded)* |
+| **Vite** | Frontend build tool *(approved `OD-03`, 10 December 2026)* |
 | **Tailwind CSS** | Utility-first responsive styling |
 | **React Router** | Client-side navigation and routing |
 | **Recharts** | Analytical charts and visualizations |
@@ -105,7 +106,6 @@ The React.js application must provide role-aware navigation and interfaces align
 ## 7. Pending UI/UX Decisions (`PENDING OWNER APPROVAL`)
 
 1. Complete Ocean Theme color palette (light and dark modes), exact color tokens, gradients, opacity values, blur values, animation timings, typography scale, component-specific styling, and Phase 2 UI/UX wireframes/layouts.
-2. Frontend language choice: TypeScript vs. JavaScript.
-3. i18n library selection and translation workflow for Hindi and English interfaces (including Devanagari font/RTL-free layout verification).
-4. Component primitive/accessibility library choice (if any alongside Tailwind CSS) and WCAG conformance target.
-5. Public User portal URL structure and UX flow (standalone public route vs. separate entry layout).
+2. i18n library selection and translation workflow for Hindi and English interfaces (including Devanagari font/RTL-free layout verification).
+3. Component primitive/accessibility library choice (if any alongside Tailwind CSS) and WCAG conformance target.
+4. Public User portal URL structure and UX flow (standalone public route vs. separate entry layout).
